@@ -2,7 +2,7 @@
 
 Наш підтверджений оригінальний редакційний/технічний внесок — під ВОЛЬНІСТЮ. Але наявність кореневого LICENSE **не перелицензовує автоматично всі тексти книжок та інші матеріали**.
 
-Прочитай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md), [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md), а також `COPYRIGHT_AND_SOURCES.md`, `docs/PROVENANCE_CHECKS.md` і відповідний `PROVENANCE.md` кожного видання.
+Прочитай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md), [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md), а також `COPYRIGHT_AND_SOURCES.md`, `docs/PROVENANCE_CHECKS.md` і відповідний `PROVENANCE.md` кожного видання.
 
 **Переваги ВОЛЬНОСТІ:** свобода вивчення, користування, зміни й творення; взаємність волі; повага до наступного читача; симетрія автора й користувача; більше можливостей і менше залежності. Це цінності, не нові умови ліцензії.
 
