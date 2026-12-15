@@ -26,8 +26,8 @@ class LocalImageLinkTests(unittest.TestCase):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text("Тестова фікстура\n", encoding="utf-8")
-        license_text = "ВОЛЬНІСТЬ\n\nКонтрольний тестовий текст\n"
-        for name in ("LICENSE", "VOLNOST.md"):
+        license_text = "ВОЛЬНОСТІ\n\nКонтрольний тестовий текст\n"
+        for name in ("LICENSE", "VOLNOSTI.md"):
             (self.root / name).write_text(license_text, encoding="utf-8")
         (self.root / "tasks/ISSUES.json").write_text("[]\n", encoding="utf-8")
 
