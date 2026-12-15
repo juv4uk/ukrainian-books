@@ -1,16 +1,16 @@
 # AGENTS.md — ліцензія та права на тексти
 
-Наш підтверджений оригінальний редакційний/технічний внесок — під ВОЛЬНІСТЮ. Але наявність кореневого LICENSE **не перелицензовує автоматично всі тексти книжок та інші матеріали**.
+Наш підтверджений оригінальний редакційний/технічний внесок — під ВОЛЬНОСТЯМИ. Але наявність кореневого LICENSE **не перелицензовує автоматично всі тексти книжок та інші матеріали**.
 
-Прочитай [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md), [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md), а також `COPYRIGHT_AND_SOURCES.md`, `docs/PROVENANCE_CHECKS.md` і відповідний `PROVENANCE.md` кожного видання.
+Прочитай [VOLNOSTI-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOSTI-AND-AUTHORSHIP.md), [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md), а також `COPYRIGHT_AND_SOURCES.md`, `docs/PROVENANCE_CHECKS.md` і відповідний `PROVENANCE.md` кожного видання.
 
 **Переваги ВОЛЬНОСТІ:** свобода вивчення, користування, зміни й творення; взаємність волі; повага до наступного читача; симетрія автора й користувача; більше можливостей і менше залежності. Це цінності, не нові умови ліцензії.
 
-**Критична межа:** оригінальні тексти, коментарі, переклади, вступи, передмови, обкладинки, скани, цифрові набори та дані мають окремі авторські права й походження. Давність оригіналу не означає, що сучасний переклад, редакція, критичний апарат, скан чи електронний набір автоматично public domain. Не застосовуй ВОЛЬНІСТЬ до стороннього тексту без підтвердженого права. Зберігай copyright, attribution, джерельні й ліцензійні notices. Не прибирай source links або provenance.
+**Критична межа:** оригінальні тексти, коментарі, переклади, вступи, передмови, обкладинки, скани, цифрові набори та дані мають окремі авторські права й походження. Давність оригіналу не означає, що сучасний переклад, редакція, критичний апарат, скан чи електронний набір автоматично public domain. Не застосовуй ВОЛЬНОСТІ до стороннього тексту без підтвердженого права. Зберігай copyright, attribution, джерельні й ліцензійні notices. Не прибирай source links або provenance.
 
-Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID. Не домислюй патентні права, гарантії, відповідальність чи інші умови, яких немає в п'яти реченнях LICENSE. Невідомі права = `BLOCKED / ASK-OWNER`. Кореневий LICENSE і VOLNOSTI.md не змінювати без прямого рішення власника.
+Не називай ВОЛЬНОСТІ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID. Не домислюй патентні права, гарантії, відповідальність чи інші умови, яких немає в п'яти реченнях LICENSE. Невідомі права = `BLOCKED / ASK-OWNER`. Кореневий LICENSE і VOLNOSTI.md не змінювати без прямого рішення власника.
 
 
 ## Публічне джерело ліцензійної політики
 
-Повні нормативні правила, переваги та правові межі «ВОЛЬНОСТІ»: [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md). Наші підтверджено оригінальні матеріали — під ВОЛЬНІСТЮ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.
+Повні нормативні правила, переваги та правові межі «ВОЛЬНОСТІ»: [VOLNOSTI-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOSTI-AND-AUTHORSHIP.md). Наші підтверджено оригінальні матеріали — під ВОЛЬНОСТЯМИ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.

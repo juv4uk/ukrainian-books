@@ -23,7 +23,7 @@ workflow на ньому завершилися успішно. Гілка ру�
 
 | Файл | Що дає | Стан |
 | --- | --- | --- |
-| `.github/CODEOWNERS` | Призначає рецензента (`@juv4uk`) на `research/`, `editorial/`, `docs/`, `scripts/`, `.github/workflows/`, `books/`, `tasks/`, `tests/`, `LICENSE`, `VOLNOST.md` | **створено в цьому PR** |
+| `.github/CODEOWNERS` | Призначає рецензента (`@juv4uk`) на `research/`, `editorial/`, `docs/`, `scripts/`, `.github/workflows/`, `books/`, `tasks/`, `tests/`, `LICENSE`, `VOLNOSTI.md` | **створено в цьому PR** |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Обов'язкові пункти для кожного PR: права, `PROVENANCE.md`, відсутність чужих перекладів, зелені перевірки, завершене рецензування | уже було |
 | `.github/ISSUE_TEMPLATE/research.yml` | Форма Issue для філологічного дослідження: питання, свідки, перевірюваний результат | уже було |
 | `.github/ISSUE_TEMPLATE/translation.yml` | Форма Issue для перекладу: обсяг, джерела й права, CLAIM, критерії готовності | уже було |
@@ -387,5 +387,5 @@ python3 scripts/audit_main_protection.py --repo juv4uk/ukrainian-books --require
 | `python3 scripts/check_project.py` | `status: ok`, 0 помилок |
 | `python3 scripts/check_license.py` | `ЛІЦЕНЗІЯ-OK`, канон `395fc9e4…`, 649 байтів |
 
-`LICENSE`, `VOLNOST.md`, `GLOSSARY.md`, бібліографія та наявні workflow-файли
+`LICENSE`, `VOLNOSTI.md`, `GLOSSARY.md`, бібліографія та наявні workflow-файли
 **не змінювалися**. `scripts/check_workflow_security.py` **не змінювався**.

@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
-    "README.md", "LICENSE", "VOLNOST.md", "CONTRIBUTING.md",
+    "README.md", "LICENSE", "VOLNOSTI.md", "CONTRIBUTING.md",
     "COPYRIGHT_AND_SOURCES.md", "docs/START.md",
     "docs/PROVENANCE_TEMPLATE.md", "tasks/ROADMAP.md", "tasks/ISSUES.json",
     "research/ashtavakra/bibliography.md",
@@ -95,14 +95,14 @@ def run() -> int:
             errors.append(f"Сторонній матеріал або інша ліцензія: {rel}")
 
     license_path = ROOT / "LICENSE"
-    copy_path = ROOT / "VOLNOST.md"
+    copy_path = ROOT / "VOLNOSTI.md"
     if license_path.is_file() and copy_path.is_file():
         license_text = license_path.read_text(encoding="utf-8")
         copy_text = copy_path.read_text(encoding="utf-8")
         if license_text != copy_text:
-            errors.append("LICENSE та VOLNOST.md мають бути буквально однакові")
-        if not license_text.startswith("ВОЛЬНІСТЬ\n\n"):
-            errors.append("Неправильний заголовок канонічної ліцензії")
+            errors.append("LICENSE та VOLNOSTI.md мають бути буквально однакові")
+        if not license_text.startswith("ВОЛЬНОСТІ\n\n"):
+            errors.append("Неправильний заголовок ВОЛЬНОСТЕЙ")
 
     # Помилка синтаксису картки має провалювати також загальний CI-гейт.
     errors.extend(check_card_json_syntax(ROOT))

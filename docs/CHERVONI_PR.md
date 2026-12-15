@@ -141,13 +141,13 @@ audit_witness_urls.py         → "7.1.json: неправильний JSON: Expe
 - **Червоні перевірки:** 54 запуски; унікальних причин — 3 (+1 у #94).
 - **`main` був червоний на знімку:** на `e37b45f` локально відтворювалися ті самі 4 падіння (`check_json_unique_keys`, `check_editorial_cards`, `check_card_chronology`, `audit_witness_urls`) через `7.1.json`. На `35e074c` це вже не так — файл виправлено (#332). `check_project.py` і `check_license.py` на `main` — зелені і тоді, і тепер.
 - **CI цього PR (#349):** 14 зелених, 1 червона («Координація змін між PR», інфраструктура). Тому, за правилом «не зливати PR із червоним CI», цей PR **не зливався** — рішення за власником.
-- **Цей звіт:** `python3 scripts/check_project.py` → `{"status": "ok", "markdown_files": 47, "errors": []}`; `python3 scripts/check_license.py` → `ЛІЦЕНЗІЯ-OK: LICENSE і VOLNOST.md збігаються з каноном …`.
+- **Цей звіт:** `python3 scripts/check_project.py` → `{"status": "ok", "markdown_files": 47, "errors": []}`; `python3 scripts/check_license.py` → `ЛІЦЕНЗІЯ-OK: LICENSE і VOLNOSTI.md збігаються з каноном …`.
 
 ## 11. Чого я не робив
 
 - Не закривав, не коментував, не редагував і не перезапускав жодного чужого PR.
 - Не виправляв жодної картки, зокрема очевидно зламаний `editorial/cards/7.1.json` — це був предмет PR #332 (власник злив його сам).
-- Не чіпав `LICENSE`, `VOLNOST.md`, `GLOSSARY.md`, бібліографію.
+- Не чіпав `LICENSE`, `VOLNOSTI.md`, `GLOSSARY.md`, бібліографію.
 - Не послаблював перевірки й не робив force-push.
 - Не зливав нічого в `main`.
 
