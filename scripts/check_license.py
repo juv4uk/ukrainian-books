@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Офлайн-контроль незмінності ліцензії «ВОЛЬНІСТЬ».
+"""Офлайн-контроль незмінності ліцензії «ВОЛЬНОСТІ».
 
 Перевіряє три речі, яких не покриває check_project.py:
 
-1. ``LICENSE`` і ``VOLNOST.md`` побайтово однакові;
+1. ``LICENSE`` і ``VOLNOSTI.md`` побайтово однакові;
 2. обидва файли збігаються із **закріпленим канонічним SHA-256**
    тексту з ``juv4uk/sens/LICENSE``;
 3. заголовок і розмір відповідають канону.
@@ -26,11 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Канонічний текст «ВОЛЬНОСТІ» з juv4uk/sens.
-CANONICAL_SHA256 = "395fc9e43412edde4884568d5b0949f1d7c992f6503946746556eb1bb52b9bb0"
+CANONICAL_SHA256 = "8e6381a8218bae56807e7c5173cb1e77526417a83fa960d0e2b10a56c0dd8492"
 CANONICAL_BYTES = 649
-CANONICAL_SOURCE = "https://github.com/juv4uk/sens/blob/main/LICENSE"
-CANONICAL_TAKEN = "2026-10-31"
-HEADER = "ВОЛЬНІСТЬ\n\n"
+CANONICAL_SOURCE = "https://github.com/juv4uk/sens/blob/4944ba41e27d1f9bacc87613ac18cff32f2e0c06/LICENSE"
+CANONICAL_TAKEN = "2026-12-15"
+HEADER = "ВОЛЬНОСТІ\n\n"
 
 
 def digest(data: bytes) -> str:
@@ -41,11 +41,11 @@ def check(root: Path) -> list[str]:
     """Повертає перелік порушень; порожній список означає успіх."""
     errors: list[str] = []
     license_path = root / "LICENSE"
-    copy_path = root / "VOLNOST.md"
+    copy_path = root / "VOLNOSTI.md"
 
     # is_file() переходить за символьними посиланнями: правильний хеш
     # зовнішнього файла не доводить наявності канону у самому Git-дереві.
-    for name, path in (("LICENSE", license_path), ("VOLNOST.md", copy_path)):
+    for name, path in (("LICENSE", license_path), ("VOLNOSTI.md", copy_path)):
         if path.is_symlink():
             errors.append(f"{name}: символічне посилання не дозволено")
         elif not path.is_file():
@@ -57,9 +57,9 @@ def check(root: Path) -> list[str]:
     copy_data = copy_path.read_bytes()
 
     if license_data != copy_data:
-        errors.append("LICENSE і VOLNOST.md не збігаються побайтово")
+        errors.append("LICENSE і VOLNOSTI.md не збігаються побайтово")
 
-    for name, data in (("LICENSE", license_data), ("VOLNOST.md", copy_data)):
+    for name, data in (("LICENSE", license_data), ("VOLNOSTI.md", copy_data)):
         actual = digest(data)
         if actual != CANONICAL_SHA256:
             errors.append(
@@ -74,10 +74,10 @@ def check(root: Path) -> list[str]:
 
     text = license_data.decode("utf-8", errors="replace")
     if not text.startswith(HEADER):
-        errors.append("Неправильний заголовок канонічної ліцензії")
+        errors.append("Неправильний заголовок ВОЛЬНОСТЕЙ")
     if "SPDX-License-Identifier" in text:
         errors.append(
-            "У тексті з'явився SPDX-ідентифікатор — «ВОЛЬНІСТЬ» не має "
+            "У тексті з'явився SPDX-ідентифікатор — «ВОЛЬНОСТІ» не має "
             "офіційного SPDX без відповідного визнання"
         )
     if not text.endswith("\n"):
@@ -96,7 +96,7 @@ def _self_test() -> list[str]:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "LICENSE").write_bytes(license_bytes)
-            (root / "VOLNOST.md").write_bytes(
+            (root / "VOLNOSTI.md").write_bytes(
                 license_bytes if copy_bytes is None else copy_bytes
             )
             errors = check(root)
@@ -113,7 +113,7 @@ def _self_test() -> list[str]:
     case("зайвий рядок", good + "\nДодаткова умова.\n".encode(),
          expect_error="не збігається з канонічним")
     case("зміна заголовка",
-         good.replace("ВОЛЬНІСТЬ".encode(), "СВОБОДА".encode(), 1),
+         good.replace("ВОЛЬНОСТІ".encode(), "СВОБОДА".encode(), 1),
          expect_error="Неправильний заголовок")
     case("розбіжність копій", good, good + b"\n",
          expect_error="не збігаються побайтово")
@@ -131,11 +131,11 @@ def _self_test() -> list[str]:
     # Символьне посилання на точні канонічні байти не є самостійною
     # копією ліцензії у Git. Обидва випадки мають бути відхилені навіть
     # тоді, коли всі байтові/хеш-перевірки інакше пройшли б успішно.
-    for link_name in ("LICENSE", "VOLNOST.md"):
+    for link_name in ("LICENSE", "VOLNOSTI.md"):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "canon").write_bytes(good)
-            other = "VOLNOST.md" if link_name == "LICENSE" else "LICENSE"
+            other = "VOLNOSTI.md" if link_name == "LICENSE" else "LICENSE"
             (root / other).write_bytes(good)
             try:
                 (root / link_name).symlink_to(root / "canon")
@@ -147,7 +147,7 @@ def _self_test() -> list[str]:
 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        (root / "VOLNOST.md").write_bytes(good)
+        (root / "VOLNOSTI.md").write_bytes(good)
         try:
             (root / "LICENSE").symlink_to(root / "missing")
         except (OSError, NotImplementedError) as exc:
@@ -179,10 +179,10 @@ def main() -> int:
     errors = check(args.root)
     if errors:
         for item in errors:
-            print(f"ЛІЦЕНЗІЯ-ПРОВАЛ: {item}")
+            print(f"ВОЛЬНОСТІ-ПРОВАЛ: {item}")
         return 1
     print(
-        f"ЛІЦЕНЗІЯ-OK: LICENSE і VOLNOST.md збігаються з каноном "
+        f"ВОЛЬНОСТІ-OK: LICENSE і VOLNOSTI.md збігаються з каноном "
         f"{CANONICAL_SHA256[:16]}… ({CANONICAL_BYTES} байтів)"
     )
     return 0
