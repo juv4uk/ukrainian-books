@@ -2,7 +2,7 @@
 name: Authorship integrity
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
   push:
 
@@ -29,7 +29,7 @@ jobs:
           tmp="$(mktemp)"
           trap 'rm -f "$tmp"' EXIT
 
-          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
             gh api --paginate --slurp \
               "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/commits?per_page=100" |
               jq -s 'add' > "$tmp"
