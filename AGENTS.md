@@ -1,6 +1,6 @@
 # AGENTS.md — ліцензія та права на тексти
 
-Наш підтверджений оригінальний редакційний/технічний внесок — під ВОЛЬНОСТЯМИ. Але наявність кореневого LICENSE **не перелицензовує автоматично всі тексти книжок та інші матеріали**.
+Авторський редакційний і технічний внесок власника — під ВОЛЬНОСТЯМИ. Але наявність кореневого LICENSE **не перелицензовує автоматично всі тексти книжок та інші матеріали**.
 
 Прочитай [LICENSING-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md), [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md), а також `COPYRIGHT_AND_SOURCES.md`, `docs/PROVENANCE_CHECKS.md` і відповідний `PROVENANCE.md` кожного видання.
 
@@ -17,7 +17,7 @@
 
 ## Публічне джерело ліцензійної політики
 
-Повні нормативні правила, переваги та правові межі «ВОЛЬНОСТЕЙ»: [LICENSING-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md). Наші підтверджено оригінальні матеріали — під ВОЛЬНОСТЯМИ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.
+Повні нормативні правила, переваги та правові межі «ВОЛЬНОСТЕЙ»: [LICENSING-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md). Авторські матеріали власника — під ВОЛЬНОСТЯМИ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.
 
 
 <!-- OWNER-DEFAULT-BRANCH-FIRST:BEGIN -->
