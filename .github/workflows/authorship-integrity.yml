@@ -57,6 +57,11 @@ jobs:
             committer_name="$(jq -r '.commit.committer.name // ""' <<< "$commit")"
             committer_email="$(jq -r '.commit.committer.email // ""' <<< "$commit")"
             message="$(jq -r '.commit.message // ""' <<< "$commit")"
+            # Мітки машини: співавтор, посилання на сесію, рекламний рядок.
+            if grep -Eiq '^[[:space:]]*(co-authored-by:.*((claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alpha:]]|$)|[ -]agent[[:space:]]*<)|(claude|codex|chatgpt|gemini|manus|junie)-session:|[^[:alnum:]]*generated[ -](with|by):?[^[:alnum:]]*(claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alnum:]]|$))' <<< "$message"; then
+              echo "::error::Коміт $sha має мітку машини в повідомленні."
+              failed=1
+            fi
 
             if is_machine_identity "$author_name <$author_email> [$author_login]"; then
               echo "::error::Commit $sha has a machine Author identity."
