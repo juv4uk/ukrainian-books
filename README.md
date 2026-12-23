@@ -85,6 +85,8 @@ Workflow «Якість і походження» запускається на 
 
 **Authorship.** The project's own translations, studies and tools are solely the work of AHAPXICT; ancient texts and third-party editions keep their own authorship. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
+Виправлення історичної помилкової атрибуції та правило проти машинних авторів і співавторів: [AUTHORSHIP-CORRECTION.md](AUTHORSHIP-CORRECTION.md).
+
 Під ВОЛЬНОСТЯМИ — авторська робота власника ([LICENSE](LICENSE)). Чужі твори, upstream-код, форки, vendor, submodule, залежності, тексти, дані, моделі та медіа зберігають власні ліцензії, attribution і NOTICE. Кореневий LICENSE не перелицензовує автоматично все дерево.
 
 Переваги ВОЛЬНОСТЕЙ: свобода користування/вивчення/зміни/творення; взаємність волі; симетрія автора й користувача; повага до наступників; більше можливостей і менше залежності; коротке людське формулювання. Усе сказано в самому LICENSE.
