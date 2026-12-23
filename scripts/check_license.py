@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Офлайн-контроль незмінності ліцензії «ВОЛЬНОСТІ».
+"""Офлайн-контроль незмінності ВОЛЬНОСТЕЙ.
 
 Перевіряє три речі, яких не покриває check_project.py:
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Канонічний текст «ВОЛЬНОСТЕЙ» з juv4uk/sens.
+# Канонічний текст ВОЛЬНОСТЕЙ з juv4uk/sens.
 CANONICAL_SHA256 = "8e6381a8218bae56807e7c5173cb1e77526417a83fa960d0e2b10a56c0dd8492"
 CANONICAL_BYTES = 649
 CANONICAL_SOURCE = "https://github.com/juv4uk/sens/blob/main/LICENSE"
@@ -77,7 +77,7 @@ def check(root: Path) -> list[str]:
         errors.append("Неправильний заголовок канонічної ліцензії")
     if "SPDX-License-Identifier" in text:
         errors.append(
-            "У тексті з'явився SPDX-ідентифікатор — «ВОЛЬНОСТІ» не мають "
+            "У тексті з'явився SPDX-ідентифікатор — ВОЛЬНОСТІ не мають "
             "офіційного SPDX без відповідного визнання"
         )
     if not text.endswith("\n"):

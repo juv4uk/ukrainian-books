@@ -28,7 +28,7 @@ workflow на ньому завершилися успішно. Гілка ру�
 | `.github/ISSUE_TEMPLATE/research.yml` | Форма Issue для філологічного дослідження: питання, свідки, перевірюваний результат | уже було |
 | `.github/ISSUE_TEMPLATE/translation.yml` | Форма Issue для перекладу: обсяг, джерела й права, CLAIM, критерії готовності | уже було |
 | `.github/ISSUE_TEMPLATE/config.yml` | Дозволено порожні Issues (`blank_issues_enabled: true`) | уже було |
-| `.github/workflows/quality.yml` | Структура, ліцензія, дублікати карток, незмінність «ВОЛЬНОСТІ» | уже було |
+| `.github/workflows/quality.yml` | Структура, ліцензія, дублікати карток, незмінність ВОЛЬНОСТЕЙ | уже було |
 | `.github/workflows/workflow-security.yml` | Мінімальні права й безпечні тригери CI | уже було |
 | `.github/workflows/provenance-audit.yml` | Паспорти походження видань | уже було |
 | `.github/workflows/verse-registry.yml` | Нумерація та цілісність реєстру віршів | уже було |
