@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: LicenseRef-VOLNOSTI
+name: Authorship integrity
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  push:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  authorship-integrity:
+    name: reject machine authorship attribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect commit metadata through the read-only GitHub API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          PUSH_BEFORE: ${{ github.event.before || '' }}
+          PUSH_AFTER: ${{ github.event.after || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+
+          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
+            gh api --paginate --slurp \
+              "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/commits?per_page=100" |
+              jq -s 'add' > "$tmp"
+          elif [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/commits/$PUSH_AFTER" |
+              jq -c '[.]' > "$tmp"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/compare/$PUSH_BEFORE...$PUSH_AFTER" |
+              jq '.commits // []' > "$tmp"
+          fi
+
+          is_machine_identity() {
+            printf '%s\n' "$1" | grep -Eiq \
+              '(^|[^[:alnum:]])(claude|anthropic|chatgpt|openai|codex|copilot|gemini|cursor|junie|jetbrains|windsurf|codeium|devin|aider|cline|roo[ -]?code|open[ -]?code|opencode|sourcegraph|cody|tabnine|amazon[ -]?q|deepseek|qwen|mistral|grok|agent|bot)([^[:alnum:]]|$)|agents?@[^[:space:]>]*|@[^[:space:]>]*(\.invalid|\.local|localhost)'
+          }
+
+          failed=0
+          while IFS= read -r commit; do
+            [[ -n "$commit" ]] || continue
+            sha="$(jq -r '.sha // "unknown"' <<< "$commit")"
+            author_login="$(jq -r '.author.login // ""' <<< "$commit")"
+            committer_login="$(jq -r '.committer.login // ""' <<< "$commit")"
+            author_name="$(jq -r '.commit.author.name // ""' <<< "$commit")"
+            author_email="$(jq -r '.commit.author.email // ""' <<< "$commit")"
+            committer_name="$(jq -r '.commit.committer.name // ""' <<< "$commit")"
+            committer_email="$(jq -r '.commit.committer.email // ""' <<< "$commit")"
+            message="$(jq -r '.commit.message // ""' <<< "$commit")"
+
+            if is_machine_identity "$author_name <$author_email> [$author_login]"; then
+              echo "::error::Commit $sha has a machine Author identity."
+              failed=1
+            fi
+            if is_machine_identity "$committer_name <$committer_email> [$committer_login]"; then
+              echo "::error::Commit $sha has a machine Committer identity."
+              failed=1
+            fi
+
+            while IFS= read -r trailer; do
+              [[ "$trailer" =~ ^[[:space:]]*[Cc]o-[Aa]uthored-[Bb]y: ]] || continue
+              if is_machine_identity "$trailer"; then
+                echo "::error::Commit $sha attributes a machine as co-author: $trailer"
+                failed=1
+              fi
+            done <<< "$message"
+
+            if printf '%s\n' "$message" |
+              grep -Eiq '^[[:space:]]*(Generated-by:|Claude-Session:|Codex-Session:|ChatGPT-Session:)'; then
+              echo "::error::Commit $sha contains prohibited machine/session metadata."
+              failed=1
+            fi
+          done < <(jq -c '.[]' "$tmp")
+
+          if ((failed != 0)); then
+            echo "::error::Machines and software tools are not authors or co-authors. Genuine human author and co-author records are preserved."
+            exit 1
+          fi
+
+          echo "No machine authorship attribution found in the inspected commits."
