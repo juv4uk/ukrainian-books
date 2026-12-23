@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Офлайн-контроль незмінності ліцензії «ВОЛЬНІСТЬ».
+"""Офлайн-контроль незмінності ліцензії «ВОЛЬНОСТІ».
 
 Перевіряє три речі, яких не покриває check_project.py:
 
@@ -25,12 +25,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Канонічний текст «ВОЛЬНОСТІ» з juv4uk/sens.
-CANONICAL_SHA256 = "395fc9e43412edde4884568d5b0949f1d7c992f6503946746556eb1bb52b9bb0"
+# Канонічний текст «ВОЛЬНОСТЕЙ» з juv4uk/sens.
+CANONICAL_SHA256 = "8e6381a8218bae56807e7c5173cb1e77526417a83fa960d0e2b10a56c0dd8492"
 CANONICAL_BYTES = 649
 CANONICAL_SOURCE = "https://github.com/juv4uk/sens/blob/main/LICENSE"
-CANONICAL_TAKEN = "2026-10-31"
-HEADER = "ВОЛЬНІСТЬ\n\n"
+CANONICAL_TAKEN = "2026-12-23"
+HEADER = "ВОЛЬНОСТІ\n\n"
 
 
 def digest(data: bytes) -> str:
@@ -77,7 +77,7 @@ def check(root: Path) -> list[str]:
         errors.append("Неправильний заголовок канонічної ліцензії")
     if "SPDX-License-Identifier" in text:
         errors.append(
-            "У тексті з'явився SPDX-ідентифікатор — «ВОЛЬНІСТЬ» не має "
+            "У тексті з'явився SPDX-ідентифікатор — «ВОЛЬНОСТІ» не мають "
             "офіційного SPDX без відповідного визнання"
         )
     if not text.endswith("\n"):
@@ -113,7 +113,7 @@ def _self_test() -> list[str]:
     case("зайвий рядок", good + "\nДодаткова умова.\n".encode(),
          expect_error="не збігається з канонічним")
     case("зміна заголовка",
-         good.replace("ВОЛЬНІСТЬ".encode(), "СВОБОДА".encode(), 1),
+         good.replace("ВОЛЬНОСТІ".encode(), "СВОБОДА".encode(), 1),
          expect_error="Неправильний заголовок")
     case("розбіжність копій", good, good + b"\n",
          expect_error="не збігаються побайтово")
