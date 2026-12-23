@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Отримати вихідні файли
         uses: actions/checkout@v4
-      - name: Перевірити структуру й «ВОЛЬНОСТІ»
+      - name: Перевірити структуру й ВОЛЬНОСТІ
         run: python3 scripts/check_project.py
       - name: Установити XeLaTeX та PDF-утиліти
         run: |
