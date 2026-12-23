@@ -76,6 +76,8 @@ Workflow «Якість і походження» запускається на 
 
 **Authorship.** The project's own translations, research, editorial cards and tools are authored by AHAPXICT. Ancient works, digital transcriptions, modern editions, translations and commentaries by others retain their own authorship and terms.
 
+Виправлення історичної помилкової атрибуції та правило проти машинних авторів і співавторів: [AUTHORSHIP-CORRECTION.md](AUTHORSHIP-CORRECTION.md).
+
 Оригінальна робота власника, на яку він має права, поширюється під [ВОЛЬНОСТЯМИ](LICENSE). Кореневий LICENSE не перелицензовує автоматично чужі книжки, скани, факсиміле, транскрипції, словникові дані, сучасні переклади чи інші сторонні матеріали. Кожне джерело зберігає власну ліцензію, атрибуцію та обмеження; бібліографічне посилання саме по собі не є дозволом на відтворення.
 
 Перед використанням матеріалів і випуском видання звіряйте [реєстр прав](COPYRIGHT_AND_SOURCES.md), [паспорти джерел](docs/sources/README.md) та [шаблон паспорта походження](docs/PROVENANCE_TEMPLATE.md). Для кожної книги необхідні окремі підтвердження прав і походження; PDF/EPUB не публікувати лише на підставі успішної збірки.
