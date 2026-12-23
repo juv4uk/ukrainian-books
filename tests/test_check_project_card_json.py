@@ -21,7 +21,7 @@ class EditorialCardSyntaxTests(unittest.TestCase):
             path = self.root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("Тестовий документ\n", encoding="utf-8")
-        license_text = "ВОЛЬНІСТЬ\n\nСинтетичний текст для тесту\n"
+        license_text = "ВОЛЬНОСТІ\n\nСинтетичний текст для тесту\n"
         (self.root / "LICENSE").write_text(license_text, encoding="utf-8")
         (self.root / "VOLNOST.md").write_text(license_text, encoding="utf-8")
         (self.root / "tasks" / "ISSUES.json").write_text("[]\n", encoding="utf-8")

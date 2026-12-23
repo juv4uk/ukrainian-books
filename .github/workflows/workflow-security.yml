@@ -17,5 +17,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_workflow_security.py' -v
       - name: Перевірити всі workflow
         run: python3 scripts/check_workflow_security.py
-      - name: Перевірити структуру і ВОЛЬНІСТЬ
+      - name: Перевірити структуру і ВОЛЬНОСТІ
         run: python3 scripts/check_project.py

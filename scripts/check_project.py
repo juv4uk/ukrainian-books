@@ -101,7 +101,7 @@ def run() -> int:
         copy_text = copy_path.read_text(encoding="utf-8")
         if license_text != copy_text:
             errors.append("LICENSE та VOLNOST.md мають бути буквально однакові")
-        if not license_text.startswith("ВОЛЬНІСТЬ\n\n"):
+        if not license_text.startswith("ВОЛЬНОСТІ\n\n"):
             errors.append("Неправильний заголовок канонічної ліцензії")
 
     # Помилка синтаксису картки має провалювати також загальний CI-гейт.

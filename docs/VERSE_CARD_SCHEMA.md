@@ -67,4 +67,4 @@ python3 -m unittest discover -s tests -p 'test_editorial_cards.py' -v
 - [SARIT, Aṣṭāvakragītā](https://github.com/sarit/SARIT-corpus/blob/master/astavakragita.xml) — TEI-транскрипція, не критичне видання.
 - [Аудит прав](../COPYRIGHT_AND_SOURCES.md) і [глосарій](../editorial/GLOSSARY.md) — документи редакції.
 
-Ця схема — власний технічний внесок під незміненою «ВОЛЬНІСТЮ». Вона **не** містить текстів чужих перекладів чи коментарів.
+Ця схема — власний технічний внесок під незміненими «ВОЛЬНОСТЯМИ». Вона **не** містить текстів чужих перекладів чи коментарів.

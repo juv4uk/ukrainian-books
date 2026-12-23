@@ -22,4 +22,4 @@
 
 **Офіційні джерела:** [GitHub: Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets); [GitHub: About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches); [GitHub Actions: Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
-**Ліцензія:** цей документ і власні скрипти підпорядковуються чинній «ВОЛЬНІСТЬ» у межах прав на власні внески. `LICENSE` і `VOLNOST.md` не змінюються.
+**Ліцензія:** цей документ і власні скрипти підпорядковуються чинним «ВОЛЬНОСТЯМ» у межах прав на власні внески. `LICENSE` і `VOLNOST.md` не змінюються.
