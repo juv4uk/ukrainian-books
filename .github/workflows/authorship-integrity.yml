@@ -67,7 +67,12 @@ jobs:
             range="$PUSH_BEFORE..$PUSH_AFTER"
           fi
 
-          commit_list="$(git rev-list "$range")"
+          # Поза основною гілкою не судимо коміти, які в ній уже є.
+          known=()
+          if [[ "$EVENT_NAME" == "pull_request" || "${GITHUB_REF:-}" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            known=("^origin/$DEFAULT_BRANCH")
+          fi
+          commit_list="$(git rev-list "$range" "${known[@]}")"
           commits=()
           if [[ -n "$commit_list" ]]; then
             mapfile -t commits <<< "$commit_list"
@@ -82,7 +87,7 @@ jobs:
           is_machine_identity() {
             local identity
             identity="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
-            printf '%s\n' "$identity" | grep -Eiq '(anthropic\.com|claude([ -]sonnet|[ -]opus)?([[:space:]<]|$)|junie|jetbrains\.com|copilot|codex|chatgpt|openai\.com|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|agents@[^[:space:]]*\.invalid|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|continue[ .-]?dev|swe[ -]?agent|deepseek|qwen|mistral|grok)'
+            printf '%s\n' "$identity" | grep -Eiq '(anthropic\.com|claude([ -]sonnet|[ -]opus)?([[:space:]<]|$)|junie|jetbrains\.com|copilot|codex|chatgpt|openai\.com|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|@[^[:space:]>]*\.invalid|@volnosti\.local|[ -]agent[[:space:]]*<|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|continue[ .-]?dev|swe[ -]?agent|deepseek|qwen|mistral|grok)'
           }
 
           for sha in "${commits[@]}"; do
