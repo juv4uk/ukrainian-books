@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_card_chronology import check_directory, inspect_date, inspect_review_order
+import _symlinks  # noqa: F401
 
 TODAY = date(2026, 10, 31)
 

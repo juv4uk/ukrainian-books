@@ -7,6 +7,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+import _symlinks  # noqa: F401
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "create_verse_card.py"
 SPEC = importlib.util.spec_from_file_location("create_verse_card", MODULE_PATH)

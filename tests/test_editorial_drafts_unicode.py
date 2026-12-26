@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from scripts.check_editorial_drafts_unicode import audit
+import _symlinks  # noqa: F401
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_editorial_drafts_unicode.py"

@@ -9,6 +9,7 @@ from pathlib import Path
 # Чотири навігаційні сценарії виконуються у вже наявному CI двох видань.
 # Без цього окремий файл тестів не запускається цільовим шаблоном discover.
 from test_build_book_navigation import ScientificBookNavigationTests
+import _symlinks  # noqa: F401
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/two_editions.py"
 SPEC = importlib.util.spec_from_file_location("two_editions", SCRIPT)

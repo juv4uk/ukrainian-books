@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 from scripts.render_poetic_preview import check_complete, expected_ids, load, render, validate
+import _symlinks  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = json.loads((ROOT / "editorial/poetic_samples/1.2.json").read_text(encoding="utf-8"))

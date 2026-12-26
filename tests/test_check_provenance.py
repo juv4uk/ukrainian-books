@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.check_provenance import audit
+import _symlinks  # noqa: F401
 
 PASSPORT = """# Паспорт
 - **Твір / назва оригіналу:** Тестова історія

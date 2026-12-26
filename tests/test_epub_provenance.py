@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from scripts.check_epub_provenance import audit
+import _symlinks  # noqa: F401
 
 
 class EpubProvenanceTests(unittest.TestCase):

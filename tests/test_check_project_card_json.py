@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from scripts import check_project
+import _symlinks  # noqa: F401
 
 
 class EditorialCardSyntaxTests(unittest.TestCase):
