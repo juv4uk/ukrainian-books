@@ -35,6 +35,16 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_windows_console.py' -v
       - name: Негативні перевірки контролю ліцензії
         run: python3 scripts/check_license.py --self-test
+      # 12 файлів tests/test_*.py не згадував жоден workflow: їхня поломка
+      # була б невидимою. Кожен прогін — окремий unittest, разом <2 с;
+      # будь-яка невдача валить крок (set -e, без || true).
+      - name: Проби, які досі не запускав жоден workflow (12 файлів)
+        run: |
+          set -euo pipefail
+          for t in test_audit_book_source_claims test_audit_postrokovosti test_build_book_navigation test_build_epub test_build_format_v2_chapter test_build_verse_schemas test_check_book test_check_translation_duplicates test_check_ukrainian_parallels test_iast_to_devanagari test_iast_to_ukrainian test_narrative_scenes; do
+            echo "== $t"
+            python3 -m unittest discover -s tests -p "$t.py" -v
+          done
       - name: Зберегти звіт
         if: always()
         uses: actions/upload-artifact@v4
