@@ -35,6 +35,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_windows_console.py' -v
       - name: Негативні перевірки контролю ліцензії
         run: python3 scripts/check_license.py --self-test
+      # test_build_epub має skipUnless(HAVE_EBOOKLIB): без пакунка всі 4
+      # проби тихо пропускаються. Той самий pip-крок, що в build-books.yml:57.
+      - name: ebooklib для проби EPUB (інакше 4 проби пропускаються)
+        run: python3 -m pip install --quiet --disable-pip-version-check ebooklib
       # 12 файлів tests/test_*.py не згадував жоден workflow: їхня поломка
       # була б невидимою. Кожен прогін — окремий unittest, разом <2 с;
       # будь-яка невдача валить крок (set -e, без || true).
