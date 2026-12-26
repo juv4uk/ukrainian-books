@@ -15,6 +15,11 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
+try:  # імпорт як модуля (тести)
+    from scripts.console import utf8_console
+except ImportError:  # запуск як python3 scripts/render_poetic_preview.py
+    from console import utf8_console
+
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "editorial" / "poetic_samples"
 REGISTRY = ROOT / "research" / "ashtavakra" / "registry-20-chapters.csv"
@@ -188,6 +193,7 @@ def check_complete(poems: list[dict], expected: set[str]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=Path, default=SAMPLES)
     parser.add_argument("--registry", type=Path, default=REGISTRY)

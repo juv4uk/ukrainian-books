@@ -11,6 +11,11 @@ import json
 import re
 import unicodedata
 
+try:  # імпорт як модуля (тести)
+    from scripts.console import utf8_console
+except ImportError:  # запуск як python3 scripts/iast_to_ukrainian_draft.py
+    from console import utf8_console
+
 # Умовні редакторські відповідності. Не є таблицею всіх правил Д. Бурби:
 # голосна довгота, ретрофлексія, анусвара й сандгі втрачають відмінності.
 LETTERS = {
@@ -134,6 +139,7 @@ def draft_reading(iast: str) -> dict:
 
 
 def main() -> int:
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iast", nargs="+", help="рядки IAST із | між піввіршами")
     args = parser.parse_args()

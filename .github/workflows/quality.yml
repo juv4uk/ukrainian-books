@@ -31,6 +31,8 @@ jobs:
         run: python3 scripts/check_license.py
       - name: Проби не валяться на Windows через саму себе (символьні посилання)
         run: python3 -m unittest discover -s tests -p 'test_windows_symlinks.py' -v
+      - name: Вивід у консоль Windows не валить сценарій (кодова сторінка cp1251)
+        run: python3 -m unittest discover -s tests -p 'test_windows_console.py' -v
       - name: Негативні перевірки контролю ліцензії
         run: python3 scripts/check_license.py --self-test
       - name: Зберегти звіт

@@ -64,7 +64,7 @@ class UkrainianIastDraftTests(unittest.TestCase):
     def test_cli_json_and_manual_review_label(self):
         proc = subprocess.run(
             [sys.executable, str(SCRIPT), "ākāśa | jñānaṃ"],
-            check=False, capture_output=True, text=True
+            check=False, capture_output=True, encoding="utf-8"
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         payload = json.loads(proc.stdout)
@@ -74,7 +74,7 @@ class UkrainianIastDraftTests(unittest.TestCase):
     def test_cli_refuses_invalid_script(self):
         proc = subprocess.run(
             [sys.executable, str(SCRIPT), "abc@"],
-            check=False, capture_output=True, text=True
+            check=False, capture_output=True, encoding="utf-8"
         )
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("Непідтримуваний", proc.stderr)

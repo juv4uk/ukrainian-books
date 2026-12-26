@@ -92,13 +92,13 @@ class PoeticPreviewTests(unittest.TestCase):
 
     def test_cli_preview_success_but_strict_rejected(self):
         preview = subprocess.run(
-            [sys.executable, str(SCRIPT)], cwd=ROOT, text=True, capture_output=True
+            [sys.executable, str(SCRIPT)], cwd=ROOT, encoding="utf-8", capture_output=True
         )
         self.assertEqual(preview.returncode, 0, preview.stderr)
         self.assertIn("НЕ ДЛЯ ПУБЛІКАЦІЇ", preview.stdout)
         strict = subprocess.run(
             [sys.executable, str(SCRIPT), "--check-complete"],
-            cwd=ROOT, text=True, capture_output=True
+            cwd=ROOT, encoding="utf-8", capture_output=True
         )
         self.assertEqual(strict.returncode, 1)
         self.assertIn("Неповне охоплення", strict.stderr)
@@ -108,7 +108,7 @@ class PoeticPreviewTests(unittest.TestCase):
             target = Path(temp) / "books" / "fake.md"
             result = subprocess.run(
                 [sys.executable, str(SCRIPT), "--output", str(target)],
-                cwd=ROOT, text=True, capture_output=True
+                cwd=ROOT, encoding="utf-8", capture_output=True
             )
             self.assertEqual(result.returncode, 2)
             self.assertFalse(target.exists())
